@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Artwork Details - Artelier</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="artwork-details.css">
+</head>
+
+<body>
+
+    <!-- Artwork Details Modal -->
+    <div id="artwork-modal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <!-- Close Button -->
+            <button id="close-modal" class="close-btn" type="button" aria-label="Close artwork details">
+                &times;
+            </button>
+
+            <!-- Artwork Image -->
+            <div class="detail-image-container">
+
+                <img id="detail-image" src="" alt="Artwork Image">
+
+            </div>
+
+            <!-- Artwork Information -->
+            <div class="detail-section">
+
+                <h2 id="detail-title">Artwork Title</h2>
+
+                <p id="detail-artist">Artist Name</p>
+
+                <p id="detail-year">Year Created</p>
+
+                <!-- Historical Background -->
+                <div class="history-section">
+
+                    <h3>Historical Background</h3>
+
+                    <p id="detail-history">
+                        Artwork history will appear here.
+                    </p>
+
+                </div>
+
+                <!-- Artistic Style -->
+                <div class="art-style">
+
+                    <h3>Artistic Style</h3>
+
+                    <p id="detail-style">
+                        Artistic style will appear here.
+                    </p>
+
+                </div>
+
+                <!-- Materials Used -->
+                <div>
+
+                    <h3>Materials Used</h3>
+
+                    <p id="detail-materials">
+                        Materials information will appear here.
+                    </p>
+
+                </div>
+
+                <!-- Museum Information -->
+                <div class="museum-info">
+
+                    <h3>Current Location</h3>
+
+                    <p id="detail-location">
+                        Museum name will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Artwork Navigation -->
+            <div class="navigation-btn">
+
+                <button id="prev-artwork" type="button">
+                    Previous
+                </button>
+
+                <button id="next-artwork" type="button">
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="artwork-details.js"></script>
+
+</body>
+
+</html>

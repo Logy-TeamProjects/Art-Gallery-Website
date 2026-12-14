@@ -1,0 +1,343 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #f7f4ed;
+    color: #29251f;
+}
+
+
+/* =================================
+   ARTISTS SECTION
+================================= */
+
+#artists-section {
+    padding: 65px 8%;
+    min-height: 100vh;
+}
+
+.artists-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.small-heading {
+    color: #a18155;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.artists-header h1 {
+    font-size: 46px;
+    margin-bottom: 15px;
+}
+
+.header-description {
+    color: #777;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   SEARCH BAR
+================================= */
+
+.search-container {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+#artist-search {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px 22px;
+    border: 1px solid #d5cbbb;
+    border-radius: 30px;
+    font-size: 16px;
+    background: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+#artist-search:focus {
+    border-color: #987b55;
+    box-shadow: 0 0 8px rgba(152, 123, 85, 0.2);
+}
+
+
+/* =================================
+   ARTISTS GRID
+================================= */
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+
+/* =================================
+   ARTIST CARDS
+================================= */
+
+.artist-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #eee8de;
+}
+
+.artist-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.artist-image {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.artist-card:hover .artist-image {
+    transform: scale(1.04);
+}
+
+.artist-card-info {
+    padding: 22px;
+    text-align: center;
+}
+
+.artist-name {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.artist-style {
+    color: #987b55;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.explore-text {
+    color: #987b55;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   NO RESULTS
+================================= */
+
+#no-results {
+    display: none;
+    text-align: center;
+    color: #888;
+    padding: 40px;
+    font-size: 18px;
+}
+
+
+/* =================================
+   PROFILE OVERLAY
+================================= */
+
+.profile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 15, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.profile-overlay.active {
+    display: flex;
+}
+
+
+/* =================================
+   PROFILE WINDOW
+================================= */
+
+.profile-section {
+    background: #fff;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 15px;
+    padding: 40px;
+    position: relative;
+}
+
+.close-btn {
+    position: sticky;
+    top: 0;
+    float: right;
+    margin-top: -15px;
+    margin-right: -15px;
+    background: #f3eee6;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 5;
+    color: #333;
+}
+
+.close-btn:hover {
+    background: #987b55;
+    color: white;
+}
+
+
+/* =================================
+   PROFILE CONTENT
+================================= */
+
+.artist-profile-content {
+    display: none;
+    text-align: center;
+    clear: both;
+}
+
+.artist-profile-content.active {
+    display: block;
+}
+
+.profile-image {
+    display: block;
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 10px auto 20px;
+    border: 5px solid #eee5d8;
+}
+
+.artist-profile-content h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.artist-years {
+    color: #987b55;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.artist-profile-content h3 {
+    color: #987b55;
+    font-size: 21px;
+    margin: 28px 0 12px;
+}
+
+.artist-profile-content > p:not(.artist-years) {
+    color: #666;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+
+/* =================================
+   FAMOUS ARTWORKS
+================================= */
+
+.artist-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.artist-artwork-card {
+    background: #f8f5ef;
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.artist-artwork-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.artist-artwork-card img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.artist-artwork-card p {
+    font-size: 14px;
+    color: #444;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 850px) {
+
+    .artists-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    #artists-section {
+        padding: 40px 5%;
+    }
+
+    .artists-header h1 {
+        font-size: 34px;
+    }
+
+    .artists-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .artist-image {
+        height: 320px;
+    }
+
+    .profile-section {
+        padding: 25px 18px;
+    }
+
+    .artist-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .artist-artwork-card img {
+        height: 130px;
+    }
+
+}

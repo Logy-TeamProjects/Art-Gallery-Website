@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Artelier | Meet the Artists</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="artists.css">
+</head>
+
+<body>
+    <header class="navbar" id="main-navbar">
+        <div class="container nav-inner">
+            <a href="HomePage.html" id="site-logo" class="logo">Art<span>elier</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="HomePage.html" >Home</a></li>
+                    <li class="nav-item"><a href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a href="artists.html"class="active">Artists</a></li>
+                    <li class="nav-item"><a href="favorites.html">Favorites</a></li>
+                    <li class="nav-item"><button id="theme-toggle" class="theme-btn">Switch to Dark Mode</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= ARTISTS PAGE ================= -->
+
+    <section id="artists-section">
+
+        <div class="artists-header">
+            <p class="small-heading">THE WORLD OF ART</p>
+
+            <h1>Meet the Artists</h1>
+
+            <p class="header-description">
+                Discover the brilliant minds behind
+                some of the world's most famous artworks.
+            </p>
+        </div>
+
+
+        <!-- SEARCH BAR -->
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="artist-search"
+                placeholder="Search for an artist..."
+                oninput="searchArtists()"
+            >
+
+        </div>
+
+
+        <!-- ARTISTS CARDS -->
+
+        <div id="artists-container" class="artists-grid">
+
+            <!-- ARTIST 1 -->
+
+            <div class="artist-card"
+                 onclick="showArtistProfile('leonardo')">
+
+                <img src="images/leonardo.jpg"
+                     alt="Leonardo da Vinci"
+                     class="artist-image">
+
+                <div class="artist-card-info">
+
+                    <h2 class="artist-name">
+                        Leonardo da Vinci
+                    </h2>
+
+                    <p class="artist-style">
+                        High Renaissance
+                    </p>
+
+                    <span class="explore-text">
+                        Explore Artist →
+                    </span>
+
+                </div>
+            </div>
+
+
+            <!-- ARTIST 2 -->
+
+            <div class="artist-card"
+                 onclick="showArtistProfile('vangogh')">
+
+                <img src="images/vangogh.jpg"
+                     alt="Vincent van Gogh"
+                     class="artist-image">
+
+                <div class="artist-card-info">
+
+                    <h2 class="artist-name">
+                        Vincent van Gogh
+                    </h2>
+
+                    <p class="artist-style">
+                        Post-Impressionism
+                    </p>
+
+                    <span class="explore-text">
+                        Explore Artist →
+                    </span>
+
+                </div>
+            </div>
+
+
+            <!-- ARTIST 3 -->
+
+            <div class="artist-card"
+                 onclick="showArtistProfile('monet')">
+
+                <img src="images/monet.jpg"
+                     alt="Claude Monet"
+                     class="artist-image">
+
+                <div class="artist-card-info">
+
+                    <h2 class="artist-name">
+                        Claude Monet
+                    </h2>
+
+                    <p class="artist-style">
+                        Impressionism
+                    </p>
+
+                    <span class="explore-text">
+                        Explore Artist →
+                    </span>
+
+                </div>
+            </div>
+
+
+            <!-- ARTIST 4 -->
+
+            <div class="artist-card"
+                 onclick="showArtistProfile('picasso')">
+
+                <img src="images/picasso.jpg"
+                     alt="Pablo Picasso"
+                     class="artist-image">
+
+                <div class="artist-card-info">
+
+                    <h2 class="artist-name">
+                        Pablo Picasso
+                    </h2>
+
+                    <p class="artist-style">
+                        Cubism
+                    </p>
+
+                    <span class="explore-text">
+                        Explore Artist →
+                    </span>
+
+                </div>
+            </div>
+
+
+            <!-- ARTIST 5 -->
+
+            <div class="artist-card"
+                 onclick="showArtistProfile('dali')">
+
+                <img src="images/dali.jpg"
+                     alt="Salvador Dali"
+                     class="artist-image">
+
+                <div class="artist-card-info">
+
+                    <h2 class="artist-name">
+                        Salvador Dalí
+                    </h2>
+
+                    <p class="artist-style">
+                        Surrealism
+                    </p>
+
+                    <span class="explore-text">
+                        Explore Artist →
+                    </span>
+
+                </div>
+            </div>
+
+
+            <!-- ARTIST 6 -->
+
+            <div class="artist-card"
+                 onclick="showArtistProfile('michelangelo')">
+
+                <img src="images/michelangelo.jpg"
+                     alt="Michelangelo"
+                     class="artist-image">
+
+                <div class="artist-card-info">
+
+                    <h2 class="artist-name">
+                        Michelangelo
+                    </h2>
+
+                    <p class="artist-style">
+                        High Renaissance
+                    </p>
+
+                    <span class="explore-text">
+                        Explore Artist →
+                    </span>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- NO RESULTS MESSAGE -->
+
+        <p id="no-results">
+            No artists found. Try another name.
+        </p>
+
+    </section>
+
+
+    <!-- ================= ARTIST PROFILES ================= -->
+
+    <div id="artist-profile" class="profile-overlay">
+
+        <div class="profile-section">
+
+            <!-- CLOSE BUTTON -->
+
+            <button class="close-btn"
+                    onclick="closeArtistProfile()">
+                &times;
+            </button>
+
+
+            <!-- LEONARDO PROFILE -->
+
+            <div id="leonardo" class="artist-profile-content">
+
+                <img src="images/leonardo.jpg"
+                     alt="Leonardo da Vinci"
+                     class="profile-image">
+
+                <h2>Leonardo da Vinci</h2>
+
+                <p class="artist-years">1452 – 1519</p>
+
+                <h3>Biography</h3>
+
+                <p>
+                    Leonardo da Vinci was an Italian painter,
+                    inventor and scientist. He is considered
+                    one of the greatest artists of the Renaissance.
+                    His works are famous for their realistic details
+                    and innovative techniques.
+                </p>
+
+                <h3>Artistic Style</h3>
+
+                <p>
+                    High Renaissance. His art is known for realistic
+                    details, perspective, light and shadow.
+                </p>
+
+                <h3>Famous Artworks</h3>
+
+                <div class="artist-gallery">
+
+                    <div class="artist-artwork-card">
+                        <img src="images/mona-lisa.jpg"
+                             alt="Mona Lisa">
+                        <p>Mona Lisa</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="images/last-supper.jpg"
+                             alt="The Last Supper">
+                        <p>The Last Supper</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="thevirgin.webp"
+                             alt="The Virgin and Child with Saint Anne">
+                        <p>The Virgin and Child with Saint Anne</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VAN GOGH PROFILE -->
+
+            <div id="vangogh" class="artist-profile-content">
+
+                <img src="images/vangogh.jpg"
+                     alt="Vincent van Gogh"
+                     class="profile-image">
+
+                <h2>Vincent van Gogh</h2>
+
+                <p class="artist-years">1853 – 1890</p>
+
+                <h3>Biography</h3>
+
+                <p>
+                    Vincent van Gogh was a Dutch painter known
+                    for his expressive brushwork and emotional
+                    use of colors. He became one of the most
+                    influential artists in history.
+                </p>
+
+                <h3>Artistic Style</h3>
+
+                <p>
+                    Post-Impressionism, characterized by bold
+                    colors, expressive brushstrokes and emotion.
+                </p>
+
+                <h3>Famous Artworks</h3>
+
+                <div class="artist-gallery">
+
+                    <div class="artist-artwork-card">
+                        <img src="images/starry-night.jpg"
+                             alt="The Starry Night">
+                        <p>The Starry Night</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="images/sunflowers.jpg"
+                             alt="Sunflowers">
+                        <p>Sunflowers</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="images/bedroom-arles.jpg"
+                             alt="Bedroom in Arles">
+                        <p>Bedroom in Arles</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MONET PROFILE -->
+
+            <div id="monet" class="artist-profile-content">
+
+                <img src="images/monet.jpg"
+                     alt="Claude Monet"
+                     class="profile-image">
+
+                <h2>Claude Monet</h2>
+
+                <p class="artist-years">1840 – 1926</p>
+
+                <h3>Biography</h3>
+
+                <p>
+                    Claude Monet was a French painter and one
+                    of the founders of Impressionism. He focused
+                    on light, colors and the changing appearance
+                    of nature.
+                </p>
+
+                <h3>Artistic Style</h3>
+
+                <p>
+                    Impressionism, focusing on natural light,
+                    atmosphere and quick brushstrokes.
+                </p>
+
+                <h3>Famous Artworks</h3>
+
+                <div class="artist-gallery">
+
+                    <div class="artist-artwork-card">
+                        <img src="images/water-lilies.jpg"
+                             alt="Water Lilies">
+                        <p>Water Lilies</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="images/impression-sunrise.jpg"
+                             alt="Impression Sunrise">
+                        <p>Impression, Sunrise</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="images/woman-parasol.jpg"
+                             alt="Woman with a Parasol">
+                        <p>Woman with a Parasol</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PICASSO PROFILE -->
+
+            <div id="picasso" class="artist-profile-content">
+
+                <img src="images/picasso.jpg"
+                     alt="Pablo Picasso"
+                     class="profile-image">
+
+                <h2>Pablo Picasso</h2>
+
+                <p class="artist-years">1881 – 1973</p>
+
+                <h3>Biography</h3>
+
+                <p>
+                    Pablo Picasso was a Spanish painter and
+                    sculptor who helped develop Cubism.
+                    He became one of the most influential
+                    artists of the twentieth century.
+                </p>
+
+                <h3>Artistic Style</h3>
+
+                <p>
+                    Cubism, using geometric shapes and
+                    multiple perspectives to represent subjects.
+                </p>
+
+                <h3>Famous Artworks</h3>
+
+                <div class="artist-gallery">
+
+                   
+
+                    <div class="artist-artwork-card">
+                        <img src="images/TheWeepingWoman.jpg"
+                             alt="The Weeping Woman">
+                        <p>The Weeping Woman</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="images/ThreeMusicians.jpg"
+                             alt="Three Musicians">
+                        <p>Three Musicians</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DALI PROFILE -->
+
+            <div id="dali" class="artist-profile-content">
+
+                <img src="images/dali.jpg"
+                     alt="Salvador Dali"
+                     class="profile-image">
+
+                <h2>Salvador Dalí</h2>
+
+                <p class="artist-years">1904 – 1989</p>
+
+                <h3>Biography</h3>
+
+                <p>
+                    Salvador Dalí was a Spanish surrealist artist
+                    known for his unusual and dreamlike paintings.
+                    His works explore dreams and imagination.
+                </p>
+
+                <h3>Artistic Style</h3>
+
+                <p>
+                    Surrealism, exploring dreams, imagination
+                    and the subconscious mind.
+                </p>
+
+                <h3>Famous Artworks</h3>
+
+                <div class="artist-gallery">
+
+                    <div class="artist-artwork-card">
+                        <img src="images/La-persistencia.jpg"
+                             alt="The Persistence of Memory">
+                        <p>The Persistence of Memory</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="images/TheElephants.jpg"
+                             alt="The Elephants">
+                        <p>The Elephants</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MICHELANGELO PROFILE -->
+
+            <div id="michelangelo" class="artist-profile-content">
+
+                <img src="images/michelangelo.jpg"
+                     alt="Michelangelo"
+                     class="profile-image">
+
+                <h2>Michelangelo</h2>
+
+                <p class="artist-years">1475 – 1564</p>
+
+                <h3>Biography</h3>
+
+                <p>
+                    Michelangelo was an Italian sculptor,
+                    painter and architect. He is famous for
+                    his Renaissance masterpieces and
+                    extraordinary understanding of human anatomy.
+                </p>
+
+                <h3>Artistic Style</h3>
+
+                <p>
+                    High Renaissance, focusing on human anatomy,
+                    proportion and realistic figures.
+                </p>
+
+                <h3>Famous Artworks</h3>
+
+                <div class="artist-gallery">
+
+                    <div class="artist-artwork-card">
+                        <img src="images/Moses.jpg"
+                             alt="Moses">
+                        <p>Moses</p>
+                    </div>
+
+                    <div class="artist-artwork-card">
+                        <img src="images/Pieta.jpg"
+                             alt="Pieta">
+                        <p>Pietà</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="artists.js"></script>
+
+</body>
+</html>

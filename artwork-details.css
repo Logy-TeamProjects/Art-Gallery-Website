@@ -1,0 +1,292 @@
+/* =====================================
+   ARTELIER - ARTWORK DETAILS
+   Design System: Soft Elegant Pastel
+===================================== */
+
+
+/* 1. Global Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #F7F3EE;
+    color: #51483F;
+}
+
+
+/* 2. Modal Background */
+
+.modal {
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(40, 35, 30, 0.65);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    overflow-y: auto;
+
+    z-index: 1000;
+}
+
+.modal[hidden] {
+    display: none !important;
+}
+
+
+/* 3. Modal Content */
+
+.modal-content {
+    position: relative;
+
+    background-color: #F7F3EE;
+
+    width: 100%;
+    max-width: 1100px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+    padding: 40px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+
+    animation: modalFadeIn 0.3s ease;
+}
+
+
+/* Modal Animation */
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 4. Close Button */
+
+.close-btn {
+    position: absolute;
+
+    top: 15px;
+    right: 18px;
+
+    background: none;
+    border: none;
+
+    font-size: 30px;
+
+    color: #51483F;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    z-index: 2;
+}
+
+.close-btn:hover {
+    color: #A8B5A0;
+    transform: rotate(90deg);
+}
+
+
+/* 5. Artwork Image */
+
+.detail-image-container {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background-color: #E8DDD0;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    min-height: 450px;
+}
+
+.detail-image-container img {
+    width: 100%;
+    height: 100%;
+
+    max-height: 600px;
+
+    object-fit: contain;
+
+    transition: 0.3s;
+}
+
+
+/* 6. Artwork Information */
+
+.detail-section {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+#detail-title {
+    font-size: 32px;
+
+    color: #51483F;
+
+    line-height: 1.3;
+}
+
+#detail-artist {
+    font-size: 19px;
+
+    color: #A8B5A0;
+}
+
+#detail-year {
+    font-size: 15px;
+
+    color: #8B8177;
+}
+
+
+/* 7. History Section */
+
+.history-section {
+    margin-top: 10px;
+
+    line-height: 1.8;
+}
+
+.history-section h3,
+.art-style h3,
+.museum-info h3,
+.detail-section h3 {
+    color: #51483F;
+
+    font-size: 19px;
+
+    margin-bottom: 10px;
+}
+
+.history-section p,
+.art-style p,
+.museum-info p,
+.detail-section p {
+    color: #71665C;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+
+/* 8. Artistic Style */
+
+.art-style {
+    padding: 15px;
+
+    background-color: #E8DDD0;
+
+    border-radius: 10px;
+}
+
+
+/* 9. Museum Information */
+
+.museum-info {
+    padding: 15px;
+
+    border-left: 3px solid #A8B5A0;
+}
+
+
+/* 10. Navigation Buttons */
+
+.navigation-btn {
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 10px;
+}
+
+.navigation-btn button {
+    padding: 12px 25px;
+
+    background-color: #51483F;
+
+    color: #F7F3EE;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.navigation-btn button:hover {
+    background-color: #A8B5A0;
+
+    color: #51483F;
+}
+
+
+/* 11. Responsive Design */
+
+@media (max-width: 768px) {
+
+    .modal {
+        padding: 15px;
+
+        align-items: flex-start;
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+
+        padding: 30px 20px;
+
+        gap: 20px;
+    }
+
+    .detail-image-container {
+        min-height: 300px;
+    }
+
+    #detail-title {
+        font-size: 25px;
+    }
+
+    .navigation-btn button {
+        padding: 10px 18px;
+    }
+}

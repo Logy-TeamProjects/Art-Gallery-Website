@@ -1,0 +1,267 @@
+/* متغيرات الألوان الخاصة بباليت Soft Elegant Pastel */
+:root {
+  --bg-cream: #F7F3EE;
+  --surface-beige: #E8DDD0;
+  --accent-sage: #A8B5A0;
+  --border-taupe: #C9B8A8;
+  --text-brown: #51483F;
+  --overlay-dark: rgba(81, 72, 63, 0.88);
+  --overlay-mid: rgba(81, 72, 63, 0.45);
+}
+
+/* تنسيق القسم الرئيسي وحاوية المعرض */
+#gallery-section {
+  padding: 3rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: var(--bg-cream);
+  color: var(--text-brown);
+}
+
+#gallery-container {
+  width: 100%;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.gallery-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.2rem;
+  color: var(--text-brown);
+}
+
+.gallery-header p {
+  margin: 0;
+  color: var(--text-brown);
+  opacity: 0.82;
+}
+
+/* منطقة البحث والفلاتر */
+#gallery-filters.filter-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+#artwork-search.search-input {
+  width: 100%;
+  max-width: 450px;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border-taupe);
+  border-radius: 8px;
+  background-color: var(--bg-cream);
+  color: var(--text-brown);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#artwork-search.search-input::placeholder {
+  color: var(--text-brown);
+  opacity: 0.6;
+}
+
+#artwork-search.search-input:focus {
+  border-color: var(--text-brown);
+  box-shadow: 0 0 0 3px rgba(168, 181, 160, 0.35);
+}
+
+.style-filters,
+.artist-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--border-taupe);
+  border-radius: 20px;
+  background-color: var(--surface-beige);
+  color: var(--text-brown);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: var(--accent-sage);
+  border-color: var(--accent-sage);
+  color: var(--bg-cream);
+}
+
+.filter-btn.active {
+  background-color: var(--text-brown);
+  border-color: var(--text-brown);
+  color: var(--bg-cream);
+}
+
+/* شبكة عرض اللوحات */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* كارت اللوحة وتأثير الـ Hover */
+.artwork-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--surface-beige);
+  border: 1px solid var(--border-taupe);
+  box-shadow: 0 4px 14px rgba(81, 72, 63, 0.08);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.artwork-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(81, 72, 63, 0.16);
+}
+
+.artwork-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+/* الطبقة التي تظهر عند الوقوف بالماوس */
+.artwork-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--overlay-dark) 0%,
+    var(--overlay-mid) 55%,
+    rgba(81, 72, 63, 0.15) 100%
+  );
+  color: var(--bg-cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.artwork-card:hover .artwork-overlay {
+  opacity: 1;
+}
+
+.artwork-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--bg-cream);
+}
+
+.artist-name {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--surface-beige);
+}
+
+.artwork-info {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--bg-cream);
+}
+
+/* توافق مبدئي مع Dark Mode الخاص بـ Person 5 */
+body.dark-mode #gallery-section {
+  background-color: #1c1917;
+  color: var(--bg-cream);
+}
+
+body.dark-mode .gallery-header h1,
+body.dark-mode .gallery-header p {
+  color: var(--bg-cream);
+}
+
+body.dark-mode .artwork-card {
+  background-color: #292420;
+  border-color: #463e37;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode #artwork-search.search-input,
+body.dark-mode .filter-btn {
+  background-color: #292420;
+  border-color: #5c5249;
+  color: var(--bg-cream);
+}
+
+body.dark-mode .filter-btn:hover {
+  background-color: var(--accent-sage);
+  border-color: var(--accent-sage);
+  color: var(--text-brown);
+}
+
+body.dark-mode .filter-btn.active {
+  background-color: var(--surface-beige);
+  border-color: var(--surface-beige);
+  color: var(--text-brown);
+}
+
+/* تجاوب الشاشات الصغيرة */
+@media (max-width: 600px) {
+  #gallery-section {
+    padding: 2rem 1rem;
+  }
+
+  .artwork-image {
+    height: 230px;
+  }
+}
+/* زرار المفضلة داخل الكارت (متوافق مع Person 5) */
+.favorite-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-taupe);
+  background-color: var(--bg-cream);
+  color: var(--text-brown);
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(81, 72, 63, 0.18);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.08);
+  background-color: var(--surface-beige);
+}
+
+.favorite-btn.active {
+  background-color: var(--text-brown);
+  border-color: var(--text-brown);
+  color: var(--bg-cream);
+}
+
+body.dark-mode .favorite-btn {
+  background-color: #292420;
+  border-color: #5c5249;
+  color: var(--bg-cream);
+}
+
+body.dark-mode .favorite-btn.active {
+  background-color: var(--accent-sage);
+  border-color: var(--accent-sage);
+  color: var(--text-brown);
+}

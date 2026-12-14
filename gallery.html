@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artelier | Gallery</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="gallery.css" />
+    <link rel="stylesheet" href="artwork-details.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+        <div class="container nav-inner">
+            <a href="HomePage.html" id="site-logo" class="logo">Art<span>elier</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="HomePage.html" >Home</a></li>
+                    <li class="nav-item"><a href="gallery.html"class="active">Gallery</a></li>
+                    <li class="nav-item"><a href="artists.html">Artists</a></li>
+                    <li class="nav-item"><a href="favorites.html">Favorites</a></li>
+                    <li class="nav-item"><button id="theme-toggle" class="theme-btn">Switch to Dark Mode</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- السكشن الرئيسي لصفحة المعرض (Person 2) -->
+    <section id="gallery-section">
+      <div id="gallery-container">
+        <!-- عنوان الصفحة ووصف بسيط -->
+        <header class="gallery-header">
+          <h1>Art Gallery</h1>
+          <p>
+            Explore curated masterpieces across different eras and artistic
+            styles.
+          </p>
+        </header>
+
+        <!-- منطقة البحث والفلترة -->
+        <div id="gallery-filters" class="filter-container">
+          <!-- شريط البحث -->
+          <input
+            type="text"
+            id="artwork-search"
+            class="search-input"
+            placeholder="Search by artwork title or artist..."
+            aria-label="Search artworks"
+          />
+
+          <!-- فلاتر حسب الـ Art Style -->
+          <div class="style-filters">
+            <button
+              type="button"
+              class="filter-btn active"
+              data-filter-type="style"
+              data-value="all"
+            >
+              All Styles
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-type="style"
+              data-value="Impressionism"
+            >
+              Impressionism
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-type="style"
+              data-value="Post-Impressionism"
+            >
+              Post-Impressionism
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-type="style"
+              data-value="Surrealism"
+            >
+              Surrealism
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-type="style"
+              data-value="Renaissance"
+            >
+              Renaissance
+            </button>
+          </div>
+
+          <!-- فلتر إضافي حسب الـ Artist (مطلوب في التاسك: Filters حسب Artist أو Art Style) -->
+          <div class="artist-filters">
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-type="artist"
+              data-value="Vincent van Gogh"
+            >
+              Van Gogh
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-type="artist"
+              data-value="Salvador Dalí"
+            >
+              Salvador Dalí
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-type="artist"
+              data-value="Leonardo da Vinci"
+            >
+              Da Vinci
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-type="artist"
+              data-value="Claude Monet"
+            >
+              Claude Monet
+            </button>
+          </div>
+        </div>
+
+        <!-- شبكة عرض اللوحات (هتتملئ ديناميكياً بالـ JS، وممكن تحطي كارت تجريبي جواها للتجربة) -->
+        <div class="gallery-grid" id="gallery-grid">
+          <!--
+        شكل الكارت الواحد اللي الـ JS هيبنيه:
+        <article class="artwork-card" data-id="1">
+          <img src="images/starry-night.jpg" alt="The Starry Night" class="artwork-image" />
+          <div class="artwork-overlay">
+            <h3 class="artwork-title">The Starry Night</h3>
+            <p class="artist-name">Vincent van Gogh</p>
+            <p class="artwork-info">1889 • Post-Impressionism • Oil on canvas</p>
+          </div>
+        </article>
+        --></div>
+      </div>
+    </section>
+
+     <!-- Layla's Part -->
+
+    <div id="artwork-modal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <!-- Close Button -->
+            <button id="close-modal" class="close-btn" type="button" aria-label="Close artwork details">
+                &times;
+            </button>
+
+            <!-- Artwork Image -->
+            <div class="detail-image-container">
+
+                <img id="detail-image" src="" alt="Artwork Image">
+
+            </div>
+
+            <!-- Artwork Information -->
+            <div class="detail-section">
+
+                <h2 id="detail-title">Artwork Title</h2>
+
+                <p id="detail-artist">Artist Name</p>
+
+                <p id="detail-year">Year Created</p>
+
+                <!-- Historical Background -->
+                <div class="history-section">
+
+                    <h3>Historical Background</h3>
+
+                    <p id="detail-history">
+                        Artwork history will appear here.
+                    </p>
+
+                </div>
+
+                <!-- Artistic Style -->
+                <div class="art-style">
+
+                    <h3>Artistic Style</h3>
+
+                    <p id="detail-style">
+                        Artistic style will appear here.
+                    </p>
+
+                </div>
+
+                <!-- Materials Used -->
+                <div>
+
+                    <h3>Materials Used</h3>
+
+                    <p id="detail-materials">
+                        Materials information will appear here.
+                    </p>
+
+                </div>
+
+                <!-- Museum Information -->
+                <div class="museum-info">
+
+                    <h3>Current Location</h3>
+
+                    <p id="detail-location">
+                        Museum name will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Artwork Navigation -->
+            <div class="navigation-btn">
+
+                <button id="prev-artwork" type="button">
+                    Previous
+                </button>
+
+                <button id="next-artwork" type="button">
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ربط ملفات الـ JavaScript -->
+    <script src="gallery.js"></script>
+    <script src="artwork-details.js"></script>
+  </body>
+</html>

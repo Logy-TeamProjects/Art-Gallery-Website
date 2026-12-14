@@ -1,0 +1,180 @@
+/* ========== DESIGN SYSTEM ========== */
+:root {
+  --brown: #51483F;
+  --sage: #A8B5A0;
+  --beige: #C9B8A8;
+  --beige-light: #E8DDD0;
+  --cream: #F7F3EE;
+  --text-dark: #2f2a25;
+  --font-head: Georgia, 'Times New Roman', serif;
+  --font-body: 'Segoe UI', Tahoma, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--brown); font-family: var(--font-body); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.container { max-width: 1280px; margin: auto; padding: 0 24px; }
+section { padding: 90px 0; }
+h2 { font-family: var(--font-head); font-size: 2.4rem; margin-bottom: 8px; }
+
+/* ========== BUTTONS ========== */
+.primary-btn {
+  display: inline-block;
+  background: var(--sage);
+  color: var(--text-dark);
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 500;
+  transition: transform 0.2s, background 0.2s;
+}
+.primary-btn:hover { transform: translateY(-2px); background: #96a58d; }
+.primary-btn.outline {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--beige-light);
+  margin-left: 10px;
+}
+.primary-btn.outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--cream);
+  border-bottom: 1px solid var(--beige-light);
+  transition: box-shadow 0.3s;
+}
+.navbar.scrolled { box-shadow: 0 4px 16px rgba(81, 72, 63, 0.15); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font-family: var(--font-head); font-size: 1.8rem; }
+.logo span { color: var(--sage); }
+.nav-links { display: flex; gap: 40px; }
+.nav-item a {
+  font-weight: 500;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.nav-item a:hover,
+.nav-item a.active { border-color: var(--sage); }
+
+/* ========== HERO ========== */
+.hero {
+  background: var(--brown);
+  color: var(--cream);
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+}
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; width: 100%; }
+.hero small { letter-spacing: 0.2em; text-transform: uppercase; color: var(--beige); }
+.hero h1 { font-family: var(--font-head); font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1.1; margin: 12px 0 18px; }
+.hero p { color: var(--beige-light); font-size: 1.15rem; max-width: 520px; margin-bottom: 30px; }
+
+#hero-image {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border: 14px solid var(--beige-light);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  transform: rotate(2deg);
+}
+
+/* ========== ABOUT ========== */
+.intro-text { max-width: 680px; margin: 10px 0 34px; font-size: 1.1rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.stat { background: var(--beige-light); border-radius: 12px; padding: 32px; }
+.stat b { display: block; font-family: var(--font-head); font-size: 2.8rem; }
+
+/* ========== FEATURED ========== */
+.featured-section { padding-top: 0; }
+.section-sub { margin-bottom: 36px; }
+.featured-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+
+.featured-section .artwork-card {
+  background: #fff;
+  border: 1px solid var(--beige-light);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.featured-section .artwork-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(81, 72, 63, 0.2); }
+.featured-section .artwork-image { width: 100%; height: 300px; object-fit: cover; display: block; object-position: center top; }
+.featured-section .artwork-image.starry { object-position:25% center; }
+.featured-section .artwork-info { padding: 16px; }
+.featured-section .artwork-title { font-family: var(--font-head); font-size: 1.15rem; }
+.featured-section .artist-name { font-size: 0.9rem; color: #7a6e63; }
+.center { text-align: center; margin-top: 40px; }
+
+/* ========== FOOTER ========== */
+.footer { background: var(--brown); color: var(--cream); padding: 60px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 60px; }
+.footer h4 { font-family: var(--font-head); font-size: 1.2rem; margin-bottom: 12px; }
+.footer p, .footer li { color: var(--beige); margin-bottom: 6px; }
+.footer li a:hover { color: var(--sage); }
+.social-links { display: flex; gap: 10px; margin-top: 14px; }
+.social-links a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--beige);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  transition: background 0.2s, color 0.2s;
+}
+.social-links a:hover { background: var(--sage); color: var(--text-dark); border-color: var(--sage); }
+.copyright { margin-top: 36px; padding-top: 18px; border-top: 1px solid #6b6055; text-align: center; font-size: 0.85rem; color: var(--beige); }
+
+/* ========== SCROLL ANIMATION ========== */
+.fade { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+.fade.show { opacity: 1; transform: none; }
+
+/* ========== DARK MODE ========== */
+.theme-btn { background-color: #51483F; color: #FFFFFF; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+body.dark-mode .theme-btn { background-color: #A8B5A0; color: #1c1917; }
+
+body.dark-mode { background: #1c1917; color: #F7F3EE; }
+
+/* Home + Navbar */
+body.dark-mode .navbar { background: #1c1917; border-bottom-color: #463e37; }
+body.dark-mode .logo { color: #F7F3EE; }
+body.dark-mode .hero { background: #292420; }
+body.dark-mode .stat { background: #292420; color: #F7F3EE; }
+body.dark-mode .featured-section .artwork-card { background: #292420; border-color: #463e37; }
+body.dark-mode .featured-section .artist-name { color: #b9aea2; }
+body.dark-mode .footer { background: #14110f; }
+
+/* Artwork details (modal) */
+body.dark-mode .modal-content { background-color: #292420; }
+body.dark-mode .close-btn { background: #3B3631; color: #F7F3EE; }
+body.dark-mode .detail-image-container,
+body.dark-mode .art-style { background-color: #3B3631; }
+body.dark-mode #detail-title,
+body.dark-mode .detail-section h3 { color: #F7F3EE; }
+body.dark-mode #detail-year { color: #b9aea2; }
+body.dark-mode .detail-section p { color: #d6cbbf; }
+body.dark-mode .navigation-btn button { background-color: #A8B5A0; color: #1c1917; }
+
+/* Artists */
+body.dark-mode .header-description { color: #b9aea2; }
+body.dark-mode #artist-search { background: #292420; border-color: #5c5249; color: #F7F3EE; }
+body.dark-mode .artist-card { background-color: #292420; border-color: #463e37; color: #F7F3EE; }
+body.dark-mode .artist-card h2,
+body.dark-mode .artist-card h3,
+body.dark-mode .artist-profile-content h2 { color: #F7F3EE; }
+body.dark-mode .profile-section { background: #292420; }
+body.dark-mode .artist-profile-content > p:not(.artist-years) { color: #cfc4b8; }
+body.dark-mode .artist-artwork-card { background: #3B3631; }
+body.dark-mode .artist-artwork-card p { color: #d6cbbf; }
+body.dark-mode .profile-image { border-color: #463e37; }
+body.dark-mode #no-results { color: #b9aea2; }
+
+/* Favorites */
+body.dark-mode .artwork-card h3 { color: #F7F3EE; }
+body.dark-mode .artwork-card p,
+body.dark-mode header p { color: #b9aea2; }

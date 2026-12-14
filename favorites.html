@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artelier | Favorites</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/favorites.css">
+    
+</head>
+
+<body>
+    <header class="navbar" id="main-navbar">
+        <div class="container nav-inner">
+            <a href="HomePage.html" id="site-logo" class="logo">Art<span>elier</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="HomePage.html" >Home</a></li>
+                    <li class="nav-item"><a href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a href="artists.html">Artists</a></li>
+                    <li class="nav-item"><a href="favorites.html"class="active">Favorites</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <header>
+        <h1>Artelier</h1>
+        <h2>My Favorite Artworks</h2>
+        <p>Welcome to your personal art collection.</p>
+
+        <button id="theme-toggle" class="theme-btn">
+            Switch to Dark Mode
+        </button>
+    </header>
+
+    <main id="favorites-section">
+        <button id="random-artwork-btn" class="random-btn">
+            Discover Random Artwork
+        </button>
+
+        <div id="random-artwork-container"></div>
+
+        <div id="favorites-container" class="favorites-grid"></div>
+
+        <p id="empty-favorites" class="empty-message">
+            You haven't added any favorites yet.
+        </p>
+    </main>
+
+    <script src="js/favorites.js"></script>
+
+
+</body>
+
+</html>
